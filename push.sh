@@ -1,3 +1,10 @@
+======================================
+ GitHub Auto Push
+======================================
+Reset branch 'main'
+[*] Adding all files...
+[✓] No changes to commit.
+cyberlinn@cyberlinn-comp:~/Desktop/slotCollect/bet$  cat push.sh 
 #!/bin/bash
 
 #########################################
@@ -5,7 +12,7 @@
 #########################################
 
 # ===== CONFIG =====
-REPO_URL="https://github.com/saisanbax-spec/game-provider.git"
+REPO_URL="https://github.com/flypaybank-spec/bet.git"
 BRANCH="main"
 COMMIT_MESSAGE="${1:-Auto update $(date '+%Y-%m-%d %H:%M:%S')}"
 # ==================
