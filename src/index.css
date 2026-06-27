@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Gagnant365 design system — dark theme + yellow accent. All colors HSL. */
+
+@layer base {
+  :root {
+    /* Surfaces */
+    --background: 0 0% 7%;            /* #121212 page bg */
+    --foreground: 0 0% 96%;
+    --surface: 0 0% 11%;              /* card / panel */
+    --surface-2: 0 0% 14%;            /* elevated card */
+    --surface-3: 0 0% 18%;            /* odd buttons / inputs */
+
+    --card: 0 0% 11%;
+    --card-foreground: 0 0% 96%;
+
+    --popover: 0 0% 11%;
+    --popover-foreground: 0 0% 96%;
+
+    /* Brand: Gagnant Gold & Gold */
+    --primary: 45 100% 50%;           /* #f7b916 - Brand Green */
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 48 100% 60%;
+    
+    --brand-gold: 45 100% 50%;        /* #f7b916 - Highlight Gold */
+    --brand-red: 354 100% 61%;        /* #ff3449 - Alert/Down */
+
+    --secondary: 181 93% 34%;         /* #06a9aa */
+    --secondary-foreground: 0 0% 96%;
+
+    --muted: 0 0% 16%;
+    --muted-foreground: 0 0% 62%;
+
+    --accent: 45 100% 49%;            /* Gold accent */
+    --accent-foreground: 0 0% 8%;
+
+    --destructive: 354 100% 61%;
+    --destructive-foreground: 0 0% 98%;
+
+    --live: 354 100% 61%;             /* LIVE red badge */
+    --live-foreground: 0 0% 98%;
+
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 45 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-brand: linear-gradient(135deg, hsl(45 100% 50%), hsl(40 100% 45%));
+    --gradient-gold: linear-gradient(135deg, hsl(45 100% 55%), hsl(40 100% 45%));
+    --gradient-hero: linear-gradient(135deg, hsl(0 0% 8%) 0%, hsl(0 0% 14%) 100%);
+    --gradient-jackpot: linear-gradient(135deg, hsl(280 70% 25%), hsl(320 70% 30%));
+
+    /* Shadows */
+    --shadow-glow: 0 0 24px hsl(45 100% 50% / 0.25);
+    --shadow-card: 0 8px 32px hsl(0 0% 0% / 0.5);
+
+    --sidebar-background: 0 0% 9%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 45 100% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 14%;
+    --sidebar-accent-foreground: 0 0% 96%;
+    --sidebar-border: 0 0% 16%;
+    --sidebar-ring: 45 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html, body, #root {
+    @apply bg-background text-foreground;
+    min-height: 100%;
+  }
+  body {
+    font-family: 'Roboto', 'Rubik', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer components {
+  .odds-btn {
+    @apply flex items-center justify-between gap-2 px-3 py-2 rounded border border-border bg-surface-3 text-sm hover:border-primary transition-colors cursor-pointer min-w-[90px];
+  }
+  .odds-btn .label { @apply text-muted-foreground text-xs; }
+  .odds-btn .value { @apply text-primary font-semibold; }
+
+  .live-badge {
+    @apply inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wide bg-[hsl(var(--live))] text-[hsl(var(--live-foreground))];
+  }
+  .bb-badge {
+    @apply inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-primary text-primary-foreground;
+  }
+}

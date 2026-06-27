@@ -1,0 +1,42 @@
+name = "bet"
+main = "src/workers/index.ts"
+type = "service"
+account_id = "e7cc3ca00aa0882128f306d7c4dcd380"
+workers_dev = true
+route = "api.gagnant365.com/api/*"
+zone_id = ""
+
+compatibility_date = "2024-04-15"
+compatibility_flags = ["nodejs_compat"]
+
+# Environment variables for production
+[env.production]
+routes = [
+  { pattern = "api.gagnant365.com/api/*", zone_name = "gagnant365.com" }
+]
+
+# Environment variables for development
+[env.development]
+workers_dev = true
+
+# Bindings
+[[env.production.kv_namespaces]]
+binding = "CACHE"
+id = ""
+preview_id = ""
+
+# Environment variables
+[env.production.vars]
+# Set via: wrangler secret put API_FOOTBALL_KEY --env production
+# Set via: wrangler secret put SUPABASE_URL --env production
+
+[[env.production.vars.triggers.crons]]
+cron = "0 */4 * * *"
+
+[build]
+command = "npm run build"
+cwd = "./"
+watch_paths = ["src/**/*.ts"]
+
+[build.upload]
+format = "service-worker"

@@ -1,0 +1,59 @@
+const { createClient } = require('@supabase/supabase-js');
+const dotenv = require('dotenv');
+const path = require('path');
+dotenv.config({ path: path.resolve(__dirname, '../.env') });
+
+const supabase = createClient(process.env.VITE_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY);
+
+async function force() {
+  console.log("Generating valid mock fixtures for restoration (FIXED SCHEMA)...");
+  const baseDate = new Date();
+  
+  const mocks = [
+    {
+      id: 10001,
+      sport: 'football',
+      league_name: 'Premier League',
+      home_team: 'Manchester City',
+      away_team: 'Liverpool',
+      home_logo: 'https://media.api-sports.io/football/teams/50.png',
+      away_logo: 'https://media.api-sports.io/football/teams/40.png',
+      status: 'upcoming',
+      starting_at: new Date(baseDate.getTime() + 2 * 60 * 60 * 1000).toISOString(),
+      score_h: 0, score_a: 0,
+      odds_1: 1.85, odds_x: 3.40, odds_2: 4.20
+    },
+    {
+      id: 10002,
+      sport: 'football',
+      league_name: 'La Liga',
+      home_team: 'Real Madrid',
+      away_team: 'Barcelona',
+      home_logo: 'https://media.api-sports.io/football/teams/541.png',
+      away_logo: 'https://media.api-sports.io/football/teams/529.png',
+      status: 'live',
+      starting_at: new Date(baseDate.getTime() - 45 * 60 * 1000).toISOString(),
+      score_h: 1, score_a: 1,
+      odds_1: 2.10, odds_x: 3.10, odds_2: 3.40
+    },
+    {
+      id: 10003,
+      sport: 'football',
+      league_name: 'Ligue 1',
+      home_team: 'PSG',
+      away_team: 'Marseille',
+      home_logo: 'https://media.api-sports.io/football/teams/85.png',
+      away_logo: 'https://media.api-sports.io/football/teams/81.png',
+      status: 'upcoming',
+      starting_at: new Date(baseDate.getTime() + 5 * 60 * 60 * 1000).toISOString(),
+      score_h: 0, score_a: 0,
+      odds_1: 1.45, odds_x: 4.50, odds_2: 7.00
+    }
+  ];
+
+  const { error } = await supabase.from('fixtures').upsert(mocks);
+  if (error) console.error("Force failed:", error);
+  else console.log("Success! 3 games are now live on the platform.");
+}
+
+force();
