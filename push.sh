@@ -12,7 +12,7 @@ cyberlinn@cyberlinn-comp:~/Desktop/slotCollect/bet$  cat push.sh
 #########################################
 
 # ===== CONFIG =====
-REPO_URL="https://github.com/flypaybank-spec/bet.git"
+REPO_URL="https://github.com/bhonemyint2790-ui/bet.git"
 BRANCH="main"
 COMMIT_MESSAGE="${1:-Auto update $(date '+%Y-%m-%d %H:%M:%S')}"
 # ==================
