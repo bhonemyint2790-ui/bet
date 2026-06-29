@@ -4,7 +4,7 @@ require('dotenv').config();
 const supabase = createClient(process.env.VITE_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY);
 
 async function run() {
-  const email = 'admin@gagnant365.com';
+  const email = 'admin@app.mmcrt.com';
   console.log(`Syncing metadata for ${email}...`);
 
   const { data: { users }, error: listError } = await supabase.auth.admin.listUsers();

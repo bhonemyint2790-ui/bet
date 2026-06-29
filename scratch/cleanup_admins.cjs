@@ -8,7 +8,7 @@ const supabase = createClient(
 );
 
 async function cleanupAdmins() {
-  const adminIdToDelete = '8a2b228f-bd73-477f-8717-82d29e368b04'; // admin@gagnant365.com
+  const adminIdToDelete = '8a2b228f-bd73-477f-8717-82d29e368b04'; // admin@app.mmcrt.com
   
   console.log(`Checking data for user ${adminIdToDelete}...`);
   

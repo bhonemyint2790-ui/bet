@@ -15,7 +15,7 @@ async function run() {
       .eq('id', superadmin.id);
       
     if (updateError) console.error(updateError);
-    else console.log('Successfully promoted', superadmin.email, 'to admin and added 100,000 balance. You can log in with email: admin@gagnant365.com and the password you set during registration.');
+    else console.log('Successfully promoted', superadmin.email, 'to admin and added 100,000 balance. You can log in with email: admin@app.mmcrt.com and the password you set during registration.');
   }
 }
 run();

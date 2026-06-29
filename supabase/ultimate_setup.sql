@@ -351,7 +351,7 @@ DECLARE
     v_user_id UUID;
 BEGIN
     -- Find your account by email
-    SELECT id INTO v_user_id FROM auth.users WHERE email = 'admin@gagnant365.com' LIMIT 1;
+    SELECT id INTO v_user_id FROM auth.users WHERE email = 'admin@app.mmcrt.com' LIMIT 1;
     
     IF v_user_id IS NOT NULL THEN
         -- Create or Update your profile

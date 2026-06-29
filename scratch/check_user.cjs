@@ -10,7 +10,7 @@ async function checkUser() {
     return;
   }
 
-  const user = users.find(u => u.email === 'admin@gagnant365.com');
+  const user = users.find(u => u.email === 'admin@app.mmcrt.com');
   if (!user) {
     console.log('User not found');
     return;

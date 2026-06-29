@@ -3,7 +3,7 @@ main = "src/workers/index.ts"
 type = "service"
 account_id = "e7cc3ca00aa0882128f306d7c4dcd380"
 workers_dev = true
-route = "api.gagnant365.com/api/*"
+route = "api.app.mmcrt.com/api/*"
 zone_id = ""
 
 compatibility_date = "2024-04-15"
@@ -12,7 +12,7 @@ compatibility_flags = ["nodejs_compat"]
 # Environment variables for production
 [env.production]
 routes = [
-  { pattern = "api.gagnant365.com/api/*", zone_name = "gagnant365.com" }
+  { pattern = "api.app.mmcrt.com/api/*", zone_name = "app.mmcrt.com" }
 ]
 
 # Environment variables for development

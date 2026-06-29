@@ -24,10 +24,10 @@ USING (
 -- 2. Double check the admin balance
 UPDATE public.profiles 
 SET balance = 50000000, role = 'super_admin'
-WHERE id = (SELECT id FROM auth.users WHERE email = 'admin@gagnant365.com');
+WHERE id = (SELECT id FROM auth.users WHERE email = 'admin@app.mmcrt.com');
 
 -- 3. Update admin user metadata to ensure role is in JWT
 UPDATE auth.users
 SET raw_user_meta_data = raw_user_meta_data || '{"role": "super_admin", "full_name": "Super Admin"}'::jsonb
-WHERE email = 'admin@gagnant365.com';
+WHERE email = 'admin@app.mmcrt.com';
 

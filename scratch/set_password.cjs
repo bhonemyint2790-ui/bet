@@ -17,7 +17,7 @@ async function setPassword() {
   if (error) {
     console.error("Error setting password:", error.message);
   } else {
-    console.log("SUCCESS: Password has been updated for admin@gagnant365.com");
+    console.log("SUCCESS: Password has been updated for admin@app.mmcrt.com");
   }
 }
 
