@@ -27,7 +27,7 @@ const limiter = rateLimit({
 });
 
 app.use(cors({
-  origin: ['https://gagnant365.com', 'http://localhost:3000', 'http://localhost:5173', 'http://localhost:3001'],
+  origin: ['https://bet-lyart.vercel.app', 'http://localhost:3000', 'http://localhost:5173', 'http://localhost:3001'],
   credentials: true
 }));
 app.use(express.json());
