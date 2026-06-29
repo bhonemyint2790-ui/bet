@@ -7,7 +7,7 @@ set -e
 # Load env
 source .env
 
-PROJECT_REF="zwzyhcnckqfrmqiadjxi"
+PROJECT_REF="sijvqezthszxojtqzami"
 SERVICE_ROLE_KEY="$SUPABASE_SERVICE_ROLE_KEY"
 ODDS_KEY="$THE_ODDS_API_KEY"
 FOOTBALL_KEY="$API_FOOTBALL_KEY"
