@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 import { BetslipProvider } from "./context/BetslipContext";
 import { AuthProvider } from "./context/AuthContext";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -35,6 +36,7 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
+      <SpeedInsights />
       <ErrorBoundary fallback={<div className="p-8 text-center text-red-500">Something went wrong. Please refresh.</div>}>
         {/* FIX: BrowserRouter wraps AuthProvider so useNavigate/useLocation work inside it */}
         <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
